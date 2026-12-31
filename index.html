@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Demo · Vikas Pandey</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101419;color:#ebf0f4;font:16px/1.6 system-ui,sans-serif}
+main{width:min(900px,90%);margin:auto;padding:5vh 0}
+nav,header,.commands{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+a{color:#92dabf;text-decoration:none}a:hover{text-decoration:underline}
+header{margin:clamp(34px,9vh,84px) 0 26px}
+h1{font-size:clamp(32px,6vw,56px);letter-spacing:-.06em;line-height:1;margin:10px 0}
+p{color:#a8b9c9;margin:12px 0}
+small,code,button{font:14px/1.5 ui-monospace,monospace}small{color:#fca584;letter-spacing:.08em}
+section{background:#181f27;border:1px solid #31404f;border-radius:18px;padding:clamp(16px,3vw,30px)}
+section p{min-height:40px}
+ol{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;list-style:none}
+li{padding:13px;background:#1c252e;border:1px solid #334151;border-radius:10px;font-size:14px}
+li b{display:block;font-size:18px;color:#b4c4d6}
+li.here{border-color:#96e7c5;background:#14362f}li.here b{color:#99edcb}
+button{padding:12px 16px;border-radius:9px;background:#242f3e;border:1px solid #3b4a5c;color:#e5eef7;cursor:pointer}
+button:hover{border-color:#a5e8ce}
+#next{background:#a3eace;color:#102d22;font-weight:bold}
+#log{white-space:pre-wrap;overflow-wrap:anywhere;display:block;padding:20px;background:#0c1016;color:#b0decf;border-radius:10px;min-height:100px}
+@media(max-width:600px){ol{grid-template-columns:1fr 1fr}#next{width:100%}}
+</style>
+</head>
+<body><main>
+<nav><a href="https://vikaspandayrk-cell.github.io/">← Vikas Pandey</a><a href="https://github.com/vikaspandayrk-cell/git-demo">Source on GitHub ↗</a></nav>
+<header><div><small>GIT DEMO &nbsp; / &nbsp; PRACTICE</small><h1>Your first commit.</h1><p>Follow one change from your editor to GitHub.</p></div></header>
+<ol><li>01<b>Working tree</b></li><li>02<b>Staging area</b></li><li>03<b>Local history</b></li><li>04<b>GitHub</b></li></ol>
+<section>
+<small id="step"></small>
+<h2 id="title"></h2><p id="hint"></p>
+<div class="commands"><button id="next"></button><button id="reset">Restart</button></div>
+<code id="log" aria-live="polite"></code>
+</section>
+<p>Browser simulation only. Start with a cloned repository on main and a saved edit to README.md. Your real files and GitHub account stay unchanged.</p>
+<script>
+const $ = id=>document.getElementById(id);
+const steps = [
+  [0,'Check the change','See which files have changed since the last commit.','git status','modified: README.md'],
+  [0,'Stage your edit','Choose the current version of README.md for the next commit.','git add README.md','README.md staged'],
+  [1,'Create a snapshot','Describe the staged change in a short message.','git commit -m "Update notes"','[main] Update notes · 1 file changed'],
+  [2,'Publish the commit','Send the local main branch to the remote called origin.','git push origin main','main → origin/main · up to date'],
+  [3,'Your change is on GitHub','You checked, staged, committed and pushed a README edit. Run the exercise again to practise the order.','Try again']
+];
+let current=0;
+function show(){
+  const [stage,title,hint,command]=steps[current];
+  document.querySelectorAll('li').forEach((node,i)=>node.classList.toggle('here',stage===i));
+  $('step').textContent=current===4?'COMPLETE':'STEP '+(current+1)+' / 4';
+  $('title').textContent=title;
+  $('hint').textContent=hint;
+  $('next').textContent=command;
+}
+function reset(){ current=0; $('log').textContent='README.md edited';show(); }
+$('reset').onclick=reset;
+$('next').onclick=()=>{
+  if(current===4)return reset();
+  const step=steps[current++];
+  $('log').textContent+='\n$ '+step[3]+'\n'+step[4];
+  show();
+};
+reset();
+</script></main></body></html>
